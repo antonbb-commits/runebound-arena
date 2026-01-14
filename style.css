@@ -1,0 +1,152 @@
+:root{
+  --bg:#0b0f14;
+  --text:#e7eefc;
+  --muted:#9fb0cc;
+  --line:#223044;
+  --accent:#7aa2ff;
+  --danger:#ff6b6b;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 20% 0%, #101b2a, var(--bg));
+  color:var(--text);
+}
+header{
+  display:flex;
+  gap:12px;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 14px 10px 14px;
+  border-bottom:1px solid var(--line);
+}
+h1{margin:0; font-size:18px; letter-spacing:0.3px}
+.sub{color:var(--muted); font-size:12px; margin-top:2px}
+.status{font-size:12px; color:var(--muted); text-align:right; max-width:55%}
+
+main{
+  display:grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap:12px;
+  padding:12px;
+}
+@media (max-width: 920px){
+  main{grid-template-columns:1fr;}
+  .status{max-width:100%}
+}
+
+.panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.panel-title{
+  font-size:12px;
+  letter-spacing:0.8px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.left{display:flex; flex-direction:column; gap:12px}
+.right{display:flex; flex-direction:column; gap:12px}
+
+.board{
+  display:grid;
+  grid-template-columns: repeat(6, minmax(42px, 1fr));
+  gap:6px;
+  padding:6px;
+}
+.tile{
+  position:relative;
+  aspect-ratio: 1 / 1;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  touch-action: manipulation;
+}
+.tile.selectable{outline:2px solid rgba(122,162,255,0.55)}
+.tile.target{outline:2px solid rgba(255,107,107,0.55)}
+.tile .hp{
+  position:absolute; bottom:6px; right:8px;
+  font-size:11px; color:var(--muted);
+}
+.tile .badge{
+  position:absolute; top:6px; left:8px;
+  font-size:10px; color:var(--muted);
+}
+
+.piece{
+  width:82%; height:82%;
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  font-weight:900;
+  letter-spacing:0.4px;
+}
+.piece.blue{outline:2px solid rgba(122,162,255,0.55)}
+.piece.red{outline:2px solid rgba(255,107,107,0.55)}
+.piece.core{border-radius:18px; font-size:12px}
+
+.hint{margin-top:8px; color:var(--muted); font-size:12px; min-height:16px}
+
+.hand{display:flex; gap:10px; flex-wrap:wrap}
+.card{
+  width: 170px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background: rgba(0,0,0,0.18);
+  padding:10px;
+  cursor:pointer;
+  user-select:none;
+}
+.card:hover{outline:1px solid rgba(122,162,255,0.35)}
+.card.selected{outline:2px solid rgba(122,162,255,0.6)}
+.card .name{font-weight:900; font-size:13px}
+.card .meta{color:var(--muted); font-size:11px; margin-top:4px}
+.card .desc{color:var(--text); font-size:12px; margin-top:8px; line-height:1.25}
+.card .cost{margin-top:8px; font-size:11px; color:var(--muted)}
+
+.row{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap}
+button{
+  border-radius:12px; border:1px solid var(--line);
+  padding:10px 12px;
+  background: rgba(255,255,255,0.03);
+  color:var(--text);
+  font-weight:900;
+  cursor:pointer;
+}
+button.primary{background: rgba(122,162,255,0.22); border-color: rgba(122,162,255,0.35)}
+button.ghost{background: transparent}
+button:disabled{opacity:0.5; cursor:not-allowed}
+
+.cardDetail{
+  color:var(--text);
+  font-size:13px;
+  line-height:1.35;
+  background: rgba(0,0,0,0.14);
+  border:1px dashed rgba(255,255,255,0.12);
+  padding:10px;
+  border-radius:12px;
+}
+
+.runes{display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px}
+.runeBox{
+  border-radius:12px;
+  border:1px solid var(--line);
+  padding:10px;
+  background: rgba(0,0,0,0.12);
+}
+.runeTitle{font-size:11px; color:var(--muted); margin-bottom:6px}
+.runeText{font-size:12px; color:var(--text)}
+
+.rules{margin:0; padding-left:18px; color:var(--text); font-size:13px; line-height:1.35}
+.tiny{color:var(--muted); font-size:11px; padding:6px 2px 0 2px}
