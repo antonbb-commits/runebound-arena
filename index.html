@@ -3,76 +3,83 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-  <title>Runebound Arena (Prototype)</title>
-  <meta name="theme-color" content="#0b0f14"/>
+  <title>Runebound Arena</title>
+  <meta name="theme-color" content="#070b12"/>
   <link rel="manifest" href="manifest.json"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <header>
-    <div class="title">
-      <h1>Runebound Arena</h1>
-      <div class="sub">Spelbar PWA-prototyp • 6×6 arena • turbaserat • deck + grid</div>
-    </div>
-    <div class="status" id="status"></div>
-  </header>
-
-  <main>
-    <section class="left">
-      <div class="panel">
-        <div class="panel-title">Arena</div>
-        <div id="board" class="board" aria-label="Spelbräde"></div>
-        <div class="hint" id="hint"></div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Hand</div>
-        <div class="hand" id="hand"></div>
-        <div class="row">
-          <button id="endTurn" class="primary">Avsluta tur</button>
-          <button id="undo" class="ghost">Avbryt val</button>
-          <button id="newGame" class="ghost">Ny match</button>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">ᚱ</div>
+        <div class="titles">
+          <div class="name">Runebound Arena</div>
+          <div class="subtitle">Taktik • Kort • Runor</div>
         </div>
       </div>
-    </section>
 
-    <section class="right">
-      <div class="panel">
-        <div class="panel-title">Detaljer</div>
-        <div id="cardDetail" class="cardDetail">Tryck på ett kort eller en enhet för detaljer.</div>
+      <div class="hud">
+        <div class="pill" id="status">Din tur</div>
+      </div>
+    </header>
 
-        <div class="runes">
-          <div class="runeBox">
-            <div class="runeTitle">Aktiv rune (denna tur)</div>
-            <div id="activeRune" class="runeText">–</div>
+    <main class="layout">
+      <section class="stage">
+        <div class="boardFrame">
+          <div class="boardHeader">
+            <div class="hint" id="hint">Välj ett kort eller en enhet.</div>
+            <div class="actions">
+              <button id="undo" class="btn ghost">Ångra</button>
+              <button id="endTurn" class="btn primary">Avsluta tur</button>
+              <button id="newGame" class="btn ghost">Ny match</button>
+            </div>
           </div>
-          <div class="runeBox">
-            <div class="runeTitle">Global rune (turer kvar)</div>
-            <div id="globalRune" class="runeText">–</div>
+
+          <div id="board" class="board" aria-label="Spelbräde"></div>
+
+          <div class="runeStrip">
+            <div class="runeCard">
+              <div class="runeLabel">Aktiv rune</div>
+              <div class="runeValue" id="activeRune">–</div>
+            </div>
+            <div class="runeCard">
+              <div class="runeLabel">Global rune</div>
+              <div class="runeValue" id="globalRune">–</div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="panel">
-        <div class="panel-title">Kontroller</div>
-        <ul class="rules">
-          <li>Du är <b>Blå</b>. AI är <b>Röd</b>.</li>
-          <li>Varje tur: <b>3 energi</b>. Spela kort kostar energi.</li>
-          <li>Tryck på en egen enhet: välj <b>Flytta</b> eller <b>Attack</b>.</li>
-          <li>Flytta: tryck en markerad ruta. Attack: tryck en markerad fiende.</li>
-          <li>Målet: förstör fiendens <b>Kärna</b>.</li>
-          <li><b>Rune-kort</b> påverkar båda sidor.</li>
-        </ul>
-        <div class="tiny">Tips: Scout kan röra sig 2. Archer har räckvidd 2.</div>
-      </div>
-
-      <footer>
-        <div class="tiny">
-          Offline-stöd: Ja. På mobil: öppna i webbläsare → “Lägg till på hemskärm”.
+      <aside class="drawer">
+        <div class="drawerTop">
+          <div class="drawerTitle">Detaljer</div>
         </div>
-      </footer>
-    </section>
-  </main>
+        <div id="cardDetail" class="detail">
+          Tryck på ett kort eller en enhet för detaljer.
+        </div>
+
+        <div class="help">
+          <div class="helpTitle">Snabbguide</div>
+          <ul>
+            <li>Du är <b>Blå</b>. AI är <b>Röd</b>.</li>
+            <li>Varje tur: <b>3 energi</b>. Spela kort kostar energi.</li>
+            <li>Tryck på en egen enhet: välj <b>Flytta</b> eller <b>Attack</b>.</li>
+            <li>Målet: förstör fiendens <b>Kärna</b>.</li>
+            <li><b>Rune-kort</b> påverkar båda sidor.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="handDock">
+      <div class="handHeader">
+        <div class="handTitle">Hand</div>
+        <div class="handMeta">Tryck kort för att spela</div>
+      </div>
+      <div id="hand" class="hand" aria-label="Hand"></div>
+    </footer>
+  </div>
 
   <script src="game.js"></script>
   <script>
